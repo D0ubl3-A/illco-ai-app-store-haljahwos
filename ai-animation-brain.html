@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Animation Brain | ILLCO Command</title>
+  <meta name="description" content="A production brain for choosing the right AI animation workflow, tool stack, motion plan, lip-sync method, licensing path, and quality-control process." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050809;
+      --panel: #0c1214;
+      --line: rgba(224, 246, 241, 0.14);
+      --text: #f3fbf9;
+      --muted: #a8bbb7;
+      --teal: #35e0c2;
+      --gold: #f5c869;
+      --cyan: #77d7ff;
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(53, 224, 194, 0.18), transparent 30rem),
+        radial-gradient(circle at 88% 16%, rgba(245, 200, 105, 0.13), transparent 32rem),
+        linear-gradient(180deg, #06100f, var(--bg) 46%, #030505);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1140px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 8, 9, 0.82);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(53, 224, 194, 0.42);
+      border-radius: var(--radius);
+      color: #04110f;
+      background: linear-gradient(135deg, var(--teal), var(--gold));
+      font-weight: 950;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 900;
+    }
+    .btn.primary { border-color: rgba(53, 224, 194, 0.52); background: linear-gradient(135deg, var(--teal), #9af4df); color: #03110f; }
+    .btn.gold { border-color: rgba(245, 200, 105, 0.48); color: #ffe2a8; background: rgba(245, 200, 105, 0.1); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
+      gap: 38px;
+      align-items: center;
+      min-height: calc(100vh - 70px);
+      padding: 54px 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      border: 1px solid rgba(245, 200, 105, 0.34);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #ffe2a8;
+      background: rgba(245, 200, 105, 0.08);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    h1 {
+      margin: 20px 0 18px;
+      max-width: 760px;
+      font-size: clamp(44px, 7vw, 88px);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+    .lead { max-width: 690px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(10, 17, 18, 0.84);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.36);
+      padding: 20px;
+    }
+    .status-grid { display: grid; gap: 10px; }
+    .status {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: rgba(255,255,255,0.04);
+    }
+    .status strong { color: var(--teal); }
+    section { padding: 54px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 22px; }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1; }
+    .section-head p { max-width: 560px; margin: 0; color: var(--muted); line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.045);
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 18px; }
+    .card p, .card li { color: var(--muted); line-height: 1.5; font-size: 14px; }
+    .card ul { margin: 0; padding-left: 18px; }
+    .wide { grid-column: span 2; }
+    .price {
+      color: #ffe2a8;
+      font-size: 32px;
+      font-weight: 950;
+    }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 22px, 1140px); }
+      .nav { align-items: start; flex-direction: column; padding: 12px 0; }
+      .nav-actions { width: 100%; flex-wrap: wrap; }
+      .btn { flex: 1; min-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="https://illcoai.tech/">
+        <span class="mark">IA</span>
+        <span>ILLCO Command</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn" href="https://illco-command.vercel.app/api/auth/oauth/start?returnTo=/account">Login</a>
+        <a class="btn primary" href="#offer">Buy Plan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div>
+        <div class="eyebrow">AI Animation Brain</div>
+        <h1>Stop guessing which AI animation tool to use.</h1>
+        <p class="lead">AI Animation Brain turns a creative idea into the right production workflow: prompt-video, mocap retargeting, 2D lip-sync, talking-face synthesis, neural environments, Blender pipelines, Adobe finishing, or a hybrid stack.</p>
+        <div class="actions">
+          <a class="btn primary" href="#offer">Get the Production Plan</a>
+          <a class="btn gold" href="#workflow">See Workflow</a>
+          <a class="btn" href="https://illcoai.tech/">Back to App Store</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <div class="status-grid">
+          <div class="status"><strong>Mission</strong><span>Choose the right AI-assisted animation pipeline.</span></div>
+          <div class="status"><strong>Agents</strong><span>Pipeline, motion, lip-sync, licensing, compute, and QA reviewers.</span></div>
+          <div class="status"><strong>Gate</strong><span>No full swarm run until the user approves execution.</span></div>
+          <div class="status"><strong>Output</strong><span>Ready-to-use production brief and next-action plan.</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="shell" id="workflow">
+      <div class="section-head">
+        <h2>The Brain Workflow</h2>
+        <p>One central mission controller splits the animation problem into bounded expert checks and accepts only verified results.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>1. Classify the Job</h3><p>Short stylized clip, reusable character animation, 2D lip-sync, talking face, neural environment, Blender indie pipeline, or Adobe studio workflow.</p></article>
+        <article class="card"><h3>2. Pick the Stack</h3><p>Cloud systems for speed, local/open systems for control, and standard animation software for final timing, rigging, compositing, and editorial decisions.</p></article>
+        <article class="card"><h3>3. Verify the Risk</h3><p>Temporal drift, lip-sync mismatch, licensing traps, weak capture, GPU limits, and cleanup cost are checked before the plan is accepted.</p></article>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="section-head">
+        <h2>Agent Workstreams</h2>
+        <p>Designed from the attached AI-animation research brief and Brain skill operating model.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Pipeline Architect</h3><p>Chooses the production path and rejects one-model-fits-all thinking.</p></article>
+        <article class="card"><h3>Motion Director</h3><p>Decides between generated motion, DeepMotion, Rokoko, retargeting, keyframes, and cleanup.</p></article>
+        <article class="card"><h3>Lip-Sync Director</h3><p>Selects Character Animator, Rhubarb, hosted sync, or Wav2Lip-style methods with license warnings.</p></article>
+        <article class="card"><h3>Scene Director</h3><p>Chooses background plates, Dream Textures, NeRF/Nerfstudio, or Gaussian-splatting-style capture.</p></article>
+        <article class="card"><h3>Compute Planner</h3><p>Compares cloud-first, local GPU, and hybrid execution based on speed, control, and cost.</p></article>
+        <article class="card"><h3>Quality Verifier</h3><p>Checks identity, pose, camera motion, texture continuity, facial integrity, and editability.</p></article>
+      </div>
+    </section>
+
+    <section class="shell" id="offer">
+      <div class="grid">
+        <article class="card wide">
+          <h2>Production Plan</h2>
+          <p>For creators, music-video teams, indie animators, agencies, and studios that want AI animation without wasting money on the wrong stack.</p>
+          <ul>
+            <li>Animation goal classification</li>
+            <li>Recommended toolchain</li>
+            <li>Motion and lip-sync workflow</li>
+            <li>Licensing and commercial-use risk notes</li>
+            <li>Compute and finishing plan</li>
+            <li>Shot checklist and next seven actions</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="price">$497+</div>
+          <p>Launch price for a production plan. Managed setup starts at $1,490+. Full workflow build starts at $3,990+.</p>
+          <a class="btn primary" href="mailto:?subject=AI%20Animation%20Brain%20request&body=I%20want%20an%20AI%20Animation%20Brain%20production%20plan.">Request Build</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">AI Animation Brain for ILLCO Command. Built from the attached AI-animation research brief.</div>
+  </footer>
+</body>
+</html>

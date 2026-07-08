@@ -1,0 +1,1 @@
+{"cleanUrls":true,"trailingSlash":false,"redirects":[{"source":"/:path((?!app-store-assets/|ai-animation-brain(?:\\.html)?$).+)","destination":"/","permanent":true}]}
